@@ -618,9 +618,8 @@
 		size = <0x0 0x800000>;
 	};
 
-	ramoops_mem: ramoops_region {
-		alloc-ranges = <0x0 0x00000000 0xffffffff 0xffffffff>;
-		size = <0x0 0x200000>;
+	ramoops_mem: ramoops_region@ffd00000 {
+		reg = <0x0 0xffd00000 0x0 0xc0000>;
 		no-map;
 	};
 
@@ -885,7 +884,10 @@
 	qcom_ramoops: qcom-ramoops {
 		compatible = "qcom,ramoops";
 		memory-region = <&ramoops_mem>;
-		pmsg-size = <0x200000>;
+		record-size = <0x1000>;
+		console-size = <0x40000>;
+		pmsg-size = <0x40000>;
+		ftrace-size = <0x0>;
 		mem-type = <2>;
 	};
 
